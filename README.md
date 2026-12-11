@@ -8,15 +8,6 @@
 
 
 
-### **Commit 7 – Physics Puzzle Concept**
-
-## Physics Puzzle Concept
-
-Physics is an important part of the Amber Metronome game concept.
-
-The puzzle environment is designed around movement, interaction, and timing-based problem solving.
-
-Message: `Document physics puzzle concept`
 
 ### **Commit 8 – Amber Metronome Theme**
 
