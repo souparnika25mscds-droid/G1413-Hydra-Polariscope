@@ -14,16 +14,6 @@
 
 
 
-### **Commit 14 – Controls Documentation**
-
-## Controls Documentation
-
-The game controls allow players to interact with the puzzle environment.
-
-Refer to the actual in-game instructions and interface to identify the supported keyboard and mouse controls.
-
-Message: `Add controls documentation`
-
 ### **Commit 15 – Level Information**
 
 ## Level Information
