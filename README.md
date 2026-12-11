@@ -11,15 +11,6 @@
 
 
 
-### **Commit 11 – Player Interaction**
-
-## Player Interaction
-
-Player interaction allows users to engage with the puzzle environment.
-
-The available interaction methods and controls can be identified from the game interface and existing implementation.
-
-Message: `Document player interaction`
 
 ### **Commit 12 – Game Environment**
 
