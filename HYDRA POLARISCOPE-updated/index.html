@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1413: HYDRA POLARISCOPE</title>
+  <link rel="icon" type="image/svg+xml" href="assets/hydra-emblem.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="game-wrapper">
+      <canvas id="gameCanvas" width="1280" height="760"></canvas>
+
+      <!-- LIVE GAMEPLAY HUD -->
+      <div id="hud" class="hud hidden">
+        <div class="hud-top">
+          <div class="hud-group hud-level">
+            <span class="hud-label">AQUEDUCT SECTOR</span>
+            <span id="hud-level-name" class="hud-value gold">LVL 1 – CALM AQUEDUCT</span>
+          </div>
+
+          <div class="hud-group hud-objective">
+            <span class="hud-label">PUZZLE OBJECTIVE</span>
+            <span id="hud-objective-text" class="hud-value">Align stress lines &amp; balance chutes</span>
+          </div>
+
+          <div class="hud-group hud-score">
+            <span class="hud-label">SCORE</span>
+            <span id="hud-score-value" class="hud-value gold">0</span>
+          </div>
+
+          <div class="hud-group hud-lives">
+            <span class="hud-label">LIVES</span>
+            <span id="hud-lives-value" class="hud-value danger">♥♥♥</span>
+          </div>
+
+          <div class="hud-group hud-timer">
+            <span class="hud-label">PRESSURE TIMER</span>
+            <span id="hud-timer-value" class="hud-value cyan">∞</span>
+          </div>
+
+          <div class="hud-actions">
+            <button id="btn-hud-sound" class="btn-icon" title="Toggle Sound">🔊</button>
+            <button id="btn-reset-level" class="btn-icon" title="Reset Level (R)">↺ Reset</button>
+            <button id="btn-pause" class="btn-icon" title="Pause (Esc / P)">❚❚ Pause</button>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="hud-stat">
+            <span class="hud-label">SELECTED FILTER ANGLE</span>
+            <div class="hud-stat-row">
+              <span id="hud-filter-name" class="badge">F1</span>
+              <span id="hud-filter-angle" class="hud-value gold">0°</span>
+              <span id="hud-filter-status" class="status-pill pending">UNALIGNED</span>
+            </div>
+          </div>
+
+          <div class="hud-stat">
+            <span class="hud-label">STRESS-LINE MATCH</span>
+            <div class="meter-wrap">
+              <div class="meter-bar">
+                <div id="hud-stress-fill" class="meter-fill cyan" style="width: 0%"></div>
+              </div>
+              <span id="hud-stress-pct" class="hud-value">0%</span>
+            </div>
+          </div>
+
+          <div class="hud-stat">
+            <span class="hud-label">LEFT CHUTE SUPPLY</span>
+            <div class="meter-wrap">
+              <div class="meter-bar">
+                <div id="hud-left-fill" class="meter-fill turquoise" style="width: 0%"></div>
+              </div>
+              <span id="hud-left-pct" class="hud-value">0%</span>
+            </div>
+          </div>
+
+          <div class="hud-stat">
+            <span class="hud-label">RIGHT CHUTE SUPPLY</span>
+            <div class="meter-wrap">
+              <div class="meter-bar">
+                <div id="hud-right-fill" class="meter-fill gold-fill" style="width: 0%"></div>
+              </div>
+              <span id="hud-right-pct" class="hud-value">0%</span>
+            </div>
+          </div>
+
+          <div class="hud-stat">
+            <span class="hud-label">WATER FLOW METER</span>
+            <div class="meter-wrap">
+              <div class="meter-bar">
+                <div id="hud-flow-fill" class="meter-fill silver" style="width: 0%"></div>
+              </div>
+              <span id="hud-flow-val" class="hud-value">0 L/s</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 1: MAIN MENU -->
+      <div id="screen-menu" class="overlay-screen">
+        <div class="panel menu-panel">
+          <img src="assets/hydra-emblem.svg" alt="Hydra Polariscope Emblem" class="menu-emblem" />
+          <div class="subtitle">ANCIENT DELTA AQUEDUCT LOGIC PUZZLE</div>
+          <h1 class="game-title">G1413: HYDRA POLARISCOPE</h1>
+          <p class="menu-desc">
+            Rotate cross-filters over confluent canals to reveal hidden stress lines in glass bridges,
+            clear silted floodgates, and balance the twin output chutes.
+          </p>
+          <div class="btn-stack">
+            <button id="btn-play" class="btn btn-primary">▶ Begin / Continue</button>
+            <button id="btn-level-select" class="btn btn-secondary">◈ Level Selection</button>
+            <button id="btn-instructions" class="btn btn-secondary">? Instructions &amp; Controls</button>
+            <div class="btn-row">
+              <button id="btn-settings" class="btn btn-secondary">⚙ Settings</button>
+              <button id="btn-menu-sound" class="btn btn-secondary">🔊 Sound: ON</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 2: LEVEL SELECTION -->
+      <div id="screen-level-select" class="overlay-screen hidden">
+        <div class="panel wide-panel">
+          <div class="panel-header">
+            <h2>SELECT AQUEDUCT SECTOR</h2>
+            <p class="panel-sub">Unlock each sector by stabilizing its polariscope &amp; balancing its water chutes.</p>
+          </div>
+          <div id="level-grid" class="level-grid"></div>
+          <div class="panel-footer">
+            <button id="btn-back-menu-from-levels" class="btn btn-secondary">← Back to Menu</button>
+            <button id="btn-reset-progress" class="btn btn-danger-outline">Reset Saved Progress</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 3: INSTRUCTIONS -->
+      <div id="screen-instructions" class="overlay-screen hidden">
+        <div class="panel wide-panel">
+          <div class="panel-header">
+            <h2>HYDRA POLARISCOPE MANUAL</h2>
+            <p class="panel-sub">Master light polarization and braided canal hydraulics</p>
+          </div>
+          <div class="instructions-grid">
+            <div class="inst-card">
+              <h3>1. Polariscope Cross-Filters</h3>
+              <p>
+                Transparent glass bridges hide internal stress patterns. Select a rotating circular cross-filter
+                and turn it through 360° until the bridge's hidden stress lines glow bright cyan and gold.
+              </p>
+            </div>
+            <div class="inst-card">
+              <h3>2. Water Chute Balancing</h3>
+              <p>
+                Water flows from the upper aqueduct source through braided canals into two competing chutes:
+                <strong>Left Chute</strong> and <strong>Right Chute</strong>. Click canal direction gates to
+                divert flow and match the target ratio.
+              </p>
+            </div>
+            <div class="inst-card">
+              <h3>3. Silted Floodgates &amp; Hazards</h3>
+              <p>
+                In deeper sectors, silted floodgate locks obstruct channels and pressure fluctuates. Click silted
+                floodgates to scrub them clear, and watch restricted rotation arcs on stone-stopped filters.
+              </p>
+            </div>
+            <div class="inst-card">
+              <h3>4. Controls</h3>
+              <ul class="controls-list">
+                <li><span>A / ←</span> Rotate filter counterclockwise</li>
+                <li><span>D / →</span> Rotate filter clockwise</li>
+                <li><span>W / ↑</span> Select previous filter</li>
+                <li><span>S / ↓</span> Select next filter</li>
+                <li><span>Space</span> Confirm / lock filter angle</li>
+                <li><span>Mouse Drag</span> Rotate any filter directly</li>
+                <li><span>Mouse Click</span> Toggle canal gates &amp; clear floodgates</li>
+                <li><span>Esc / P</span> Pause game</li>
+              </ul>
+            </div>
+          </div>
+          <div class="panel-footer">
+            <button id="btn-back-menu-from-inst" class="btn btn-primary">← Back to Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 4B: SETTINGS -->
+      <div id="screen-settings" class="overlay-screen hidden">
+        <div class="panel compact-panel">
+          <div class="panel-header">
+            <h2>AQUEDUCT SETTINGS</h2>
+            <p class="panel-sub">Configure audio synthesis and saved progression</p>
+          </div>
+          <div class="settings-list">
+            <label class="setting-row">
+              <span>Sound Effects (Gears, Water, Chimes)</span>
+              <input type="checkbox" id="chk-sfx" checked />
+            </label>
+            <label class="setting-row">
+              <span>Ambient Aqueduct Music</span>
+              <input type="checkbox" id="chk-music" checked />
+            </label>
+            <label class="setting-row">
+              <span>Master Volume</span>
+              <input type="range" id="rng-volume" min="0" max="100" value="65" />
+            </label>
+          </div>
+          <div class="btn-stack">
+            <button id="btn-settings-reset" class="btn btn-danger-outline">Reset All Saved Progress</button>
+            <button id="btn-back-menu-from-settings" class="btn btn-primary">← Back to Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 5: PAUSE MENU -->
+      <div id="screen-paused" class="overlay-screen hidden">
+        <div class="panel compact-panel">
+          <h2>AQUEDUCT PAUSED</h2>
+          <p class="panel-sub">Water flow and timers are suspended.</p>
+          <div class="btn-stack">
+            <button id="btn-resume" class="btn btn-primary">▶ Resume</button>
+            <button id="btn-pause-restart" class="btn btn-secondary">↺ Restart Level</button>
+            <button id="btn-pause-levels" class="btn btn-secondary">◈ Level Selection</button>
+            <button id="btn-pause-menu" class="btn btn-danger-outline">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 6: LEVEL COMPLETE -->
+      <div id="screen-level-complete" class="overlay-screen hidden">
+        <div class="panel compact-panel">
+          <div class="badge-gold">SECTOR STABILIZED</div>
+          <h2 id="complete-title">LEVEL COMPLETE</h2>
+          <p id="complete-summary" class="panel-sub">Stress lines aligned and chutes balanced.</p>
+          <div class="stats-summary">
+            <div><span>Stress Match</span><strong id="complete-stress">100%</strong></div>
+            <div><span>Chute Ratio</span><strong id="complete-ratio">50% / 50%</strong></div>
+            <div><span>Level Score</span><strong id="complete-score">0</strong></div>
+            <div><span>Best Score</span><strong id="complete-best">0</strong></div>
+            <div><span>Time Left</span><strong id="complete-time">--</strong></div>
+          </div>
+          <div class="btn-stack">
+            <button id="btn-next-level" class="btn btn-primary">Next Aqueduct Sector →</button>
+            <button id="btn-complete-levels" class="btn btn-secondary">◈ Level Selection</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 7: GAME OVER -->
+      <div id="screen-game-over" class="overlay-screen hidden">
+        <div class="panel compact-panel">
+          <div class="badge-danger">AQUEDUCT OVERPRESSURE</div>
+          <h2>GAME OVER</h2>
+          <p id="gameover-reason" class="panel-sub">Time expired before the delta canals stabilized.</p>
+          <div class="btn-stack">
+            <button id="btn-retry" class="btn btn-primary">↺ Retry Level</button>
+            <button id="btn-gameover-levels" class="btn btn-secondary">◈ Level Selection</button>
+            <button id="btn-gameover-menu" class="btn btn-danger-outline">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 8: FINAL VICTORY -->
+      <div id="screen-victory" class="overlay-screen hidden">
+        <div class="panel compact-panel victory-panel">
+          <img src="assets/hydra-emblem.svg" alt="Hydra Emblem" class="menu-emblem small" />
+          <div class="badge-gold">GRAND HYDRAULIC ENGINEER</div>
+          <h2>HYDRA POLARISCOPE MASTERED</h2>
+          <p class="panel-sub">
+            All five ancient delta aqueducts are harmonized. The glass bridges glow in equilibrium and the
+            twin chutes sing across the civilization!
+          </p>
+          <div class="btn-stack">
+            <button id="btn-victory-levels" class="btn btn-primary">◈ Replay Any Sector</button>
+            <button id="btn-victory-menu" class="btn btn-secondary">Main Menu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

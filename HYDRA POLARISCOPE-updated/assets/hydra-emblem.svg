@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#19e6ff" stop-opacity="0.35"/>
+      <stop offset="70%" stop-color="#0b3b5c" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#051626" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe49e"/>
+      <stop offset="50%" stop-color="#d9a441"/>
+      <stop offset="100%" stop-color="#8a6220"/>
+    </linearGradient>
+    <linearGradient id="cyanBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#7ef9ff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#bgGlow)" stroke="url(#goldRing)" stroke-width="3.5"/>
+  <circle cx="60" cy="60" r="44" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.7"/>
+  <!-- Cross-filter axes -->
+  <line x1="18" y1="60" x2="102" y2="60" stroke="url(#cyanBeam)" stroke-width="2.5"/>
+  <line x1="60" y1="18" x2="60" y2="102" stroke="url(#cyanBeam)" stroke-width="2.5"/>
+  <line x1="30" y1="30" x2="90" y2="90" stroke="#f5d07a" stroke-width="1.5" opacity="0.75"/>
+  <line x1="90" y1="30" x2="30" y2="90" stroke="#f5d07a" stroke-width="1.5" opacity="0.75"/>
+  <!-- Aqueduct arch motif -->
+  <path d="M26 84 Q60 52 94 84" fill="none" stroke="url(#goldRing)" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="60" cy="60" r="12" fill="#08273e" stroke="#67e8f9" stroke-width="2.2"/>
+  <circle cx="60" cy="60" r="5" fill="#fde68a"/>
+</svg>
