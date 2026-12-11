@@ -12,15 +12,6 @@
 
 
 
-### **Commit 12 – Game Environment**
-
-## Game Environment
-
-Amber Metronome provides a 2D game environment for interactive puzzle solving.
-
-The environment supports the game's physics and timing-based puzzle concept.
-
-Message: `Add game environment documentation`
 
 ### **Commit 13 – HTML5 Canvas**
 
