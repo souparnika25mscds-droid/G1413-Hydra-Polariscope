@@ -18,46 +18,4 @@
 
 
 
-**Your commit checklist**
-
-0/17 done
-
-Commit 4 – Game Concept
-
-Commit 5 – Game Objectives
-
-Commit 6 – Gameplay Overview
-
-Commit 7 – Physics Puzzle Concept
-
-Commit 8 – Amber Metronome Theme
-
-Commit 9 – Timing Concept
-
-Commit 10 – Puzzle Design
-
-Commit 11 – Player Interaction
-
-Commit 12 – Game Environment
-
-Commit 13 – HTML5 Canvas
-
-Commit 14 – Controls Documentation
-
-Commit 15 – Level Information
-
-Commit 16 – Player Guide
-
-Commit 17 – Project Structure
-
-Commit 18 – Setup Instructions
-
-Commit 19 – Testing Guide
-
-Commit 20 – Final Documentation
-
-**How to commit:** README.md → Edit → add one section → Commit changes → enter that section's commit message.
-
-Remember: GitHub counts actual commits, not the number of headings in README. Check the current commit count before continuing, because the starting count and completed commits should be verified.
-
-You can use the GitHub [Amber Metronome repository](https://github.com/souparnika25mscds-droid/G1009-Amber-Metronome?utm_source=chatgpt.com) to track your progress. ❤️
+e repository](https://github.com/souparnika25mscds-droid/G1009-Amber-Metronome?utm_source=chatgpt.com) to track your progress. ❤️
